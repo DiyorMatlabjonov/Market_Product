@@ -1,0 +1,24 @@
+{
+  "name": "grocery-delivery-platform",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "client",
+    "admin",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client,admin -c cyan,green,magenta \"npm run dev:server\" \"npm run dev:client\" \"npm run dev:admin\"",
+    "dev:server": "npm --workspace server run dev",
+    "dev:client": "npm --workspace client run dev",
+    "dev:admin": "npm --workspace admin run dev",
+    "build": "npm run build:client && npm run build:admin",
+    "build:client": "npm --workspace client run build",
+    "build:admin": "npm --workspace admin run build",
+    "start:server": "npm --workspace server run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "docx": "^9.6.1"
+  }
+}
